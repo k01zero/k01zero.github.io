@@ -28,157 +28,162 @@
         <h1 id="profile-name">김경린<span>.</span></h1>
         <dl class="hero-lede">
           <dt>개발할 때</dt>
-          <dd>데이터가 언제 들어오고, 어떤 계산이 반복되는지 살피며 백엔드를 개발합니다.</dd>
+          <dd>
+            <p>기능의 흐름과 책임을 먼저 생각합니다.</p>
+            <p class="hero-detail">기능을 어떤 단위로 나누고 각 모듈에 어떤 역할을 부여할지 고민하는 편입니다. AI를 활용할 때도 설계 방향을 구체화하고, 구현 결과가 의도한 대로 동작하는지 확인합니다.</p>
+          </dd>
           <dt>협업할 때</dt>
-          <dd>제 작업이 팀원의 작업과 맞물리는 지점을 먼저 파악하고, 진행 상황에 맞춰 순서와 분량을 조율합니다.</dd>
+          <dd>
+            <p>각자의 업무가 연결되는 지점을 살펴봅니다.</p>
+            <p class="hero-detail">두 프로젝트를 함께한 팀장으로부터 업무 간 연결 지점을 잘 파악하고 조율한다는 피드백을 받았습니다. 결제에 유리한 카드를 추천하는 프로젝트(야무)에서는 POS부터 서버, 앱까지의 요청 흐름을 직접 그려 팀원들과 업무 범위와 필요한 데이터를 함께 짚었습니다.</p>
+          </dd>
         </dl>
       </div>
     </section>
 
     <section id="skills" class="section-band" aria-labelledby="skills-title">
       <div class="shell section-space">
-        <h2 class="section-title" id="skills-title">기술 스택</h2>
-        <div class="filters" role="group" aria-label="기술 스택 필터" hidden>
-          <button type="button" data-filter="all" aria-controls="skill-list" aria-pressed="true">전체</button>
-          <button type="button" data-filter="backend" aria-controls="skill-list" aria-pressed="false">백엔드</button>
-          <button type="button" data-filter="data" aria-controls="skill-list" aria-pressed="false">데이터</button>
-          <button type="button" data-filter="frontend" aria-controls="skill-list" aria-pressed="false">프론트엔드</button>
-          <button type="button" data-filter="infra" aria-controls="skill-list" aria-pressed="false">CI/CD·인프라</button>
+        <div class="skills-header">
+          <h2 class="section-title" id="skills-title">기술 스택</h2>
+          <details class="skill-criteria">
+            <summary>숙련도 기준</summary>
+            <div class="skill-criteria-body">
+              <p>프로젝트와 학습 경험을 바탕으로 스스로 평가한 활용 수준입니다.</p>
+              <dl>
+                <dt>1점</dt><dd>기초 개념을 학습했습니다.</dd>
+                <dt>2점</dt><dd>기본적인 기능을 사용해 본 경험이 있습니다.</dd>
+                <dt>3점</dt><dd>필요한 기능을 독립적으로 구현할 수 있습니다.</dd>
+                <dt>4점</dt><dd>다양한 개발 경험을 바탕으로 익숙하게 활용할 수 있습니다.</dd>
+                <dt>5점</dt><dd>내부 동작까지 깊이 이해하고 복잡한 문제를 해결할 수 있습니다.</dd>
+              </dl>
+            </div>
+          </details>
         </div>
-        <p id="skill-status" class="sr-only" role="status"></p>
-        <ul class="skill-list" id="skill-list">
-          <li data-category="backend" data-preview>
-            <div class="skill-heading">
-              <strong>Java</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>향수 추천과 알림·대시보드 기능의 서버 로직을 구현했습니다.</p>
-            <a href="#hyanghae">향해</a> <a href="#deokhugam">덕후감</a>
-          </li>
-          <li data-category="backend" data-preview>
-            <div class="skill-heading">
-              <strong>Spring Boot</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>개인화 추천 요청과 알림·대시보드 API를 구현했습니다.</p>
-            <a href="#hyanghae">향해</a> <a href="#deokhugam">덕후감</a>
-          </li>
-          <li data-category="backend" data-preview>
-            <div class="skill-heading">
-              <strong>Spring Batch</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>외부 API 수집용 Reader를 구현하고 재시작에 필요한 읽기 상태를 저장했습니다.</p>
-            <a href="#mopl-batch">모두의 플리</a>
-          </li>
-          <li data-category="data" data-preview>
-            <div class="skill-heading">
-              <strong>SQL</strong>
-              <span class="rating"><span aria-hidden="true">●●●●●</span> 상</span>
-            </div>
-            <p>선정된 향수 후보의 데이터로 추천 이유를 계산하도록 쿼리를 바꾸고, 변경 전후의 후보 순서·점수·추천 이유가 일치하는지 검증했습니다.</p>
-            <a href="#hyanghae-sql">향해</a>
-          </li>
-          <li data-category="data" data-preview>
-            <div class="skill-heading">
-              <strong>Redis</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>정규화한 입력을 기준으로 AI 요약을 재사용하고, Redis 장애 시 요약 생성을 이어가도록 구성했습니다.</p>
-            <a href="#zipdaum-cache">집다움</a>
-          </li>
-          <li data-category="infra" data-preview>
-            <div class="skill-heading">
-              <strong>GitHub Actions</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>테스트와 컨테이너 이미지 빌드·배포를 워크플로로 구성했습니다.</p>
-            <a href="#mopl-cicd">모두의 플리</a>
-          </li>
-          <li data-category="backend">
-            <div class="skill-heading">
-              <strong>Spring Data JPA</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>독서 커뮤니티의 알림과 대시보드 데이터를 저장하고 조회했습니다.</p>
-            <a href="#deokhugam">덕후감</a>
-          </li>
-          <li data-category="backend">
-            <div class="skill-heading">
-              <strong>QueryDSL</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>기간·정렬 방향·커서에 따라 순위 조회 조건을 조합했습니다.</p>
-            <a href="#deokhugam-ranking">덕후감</a>
-          </li>
-          <li data-category="backend">
-            <div class="skill-heading">
-              <strong>Spring Scheduler</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>순위 사전 집계와 오래된 알림 정리가 정해진 시각에 실행되도록 구성했습니다.</p>
-            <a href="#deokhugam-ranking">덕후감</a>
-          </li>
-          <li data-category="data">
-            <div class="skill-heading">
-              <strong>PostgreSQL</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>사용자별 향수 추천 후보와 점수·추천 이유를 저장하고 유효한 후보를 재사용했습니다.</p>
-            <a href="#hyanghae-reuse">향해</a>
-          </li>
-          <li data-category="frontend">
-            <div class="skill-heading">
-              <strong>React</strong>
-              <span class="rating"><span aria-hidden="true">●○○○○</span> 하</span>
-            </div>
-            <p>팬 대기실에서 팬미팅 상세와 주기적으로 갱신되는 대기 상태를 화면에 연결했습니다.</p>
-            <a href="#melly-polling">멜리</a>
-          </li>
-          <li data-category="frontend">
-            <div class="skill-heading">
-              <strong>TypeScript</strong>
-              <span class="rating"><span aria-hidden="true">●○○○○</span> 하</span>
-            </div>
-            <p>팬미팅 상세와 대기열 API의 응답을 대기실 화면에서 처리했습니다.</p>
-            <a href="#melly-polling">멜리</a>
-          </li>
-          <li data-category="infra">
-            <div class="skill-heading">
-              <strong>Docker</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>CI에서 PostgreSQL 컨테이너를 사용하고, 배포할 애플리케이션 이미지를 빌드했습니다.</p>
-            <a href="#mopl-cicd">모두의 플리</a>
-          </li>
-          <li data-category="infra">
-            <div class="skill-heading">
-              <strong>AWS ECS</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>태스크 요구 메모리와 인스턴스의 가용 메모리를 대조해 배치 장애를 진단했습니다.</p>
-            <a href="#mopl-ecs">모두의 플리</a>
-          </li>
-          <li data-category="infra">
-            <div class="skill-heading">
-              <strong>AWS ECR</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>빌드한 컨테이너 이미지를 ECR에 저장하고 ECS 배포에 연결했습니다.</p>
-            <a href="#mopl-cicd">모두의 플리</a>
-          </li>
-          <li data-category="infra">
-            <div class="skill-heading">
-              <strong>AWS IAM OIDC</strong>
-              <span class="rating"><span aria-hidden="true">●●●○○</span> 중</span>
-            </div>
-            <p>GitHub Actions가 OIDC로 AWS IAM 역할을 사용할 수 있도록 구성했습니다.</p>
-            <a href="#mopl-cicd">모두의 플리</a>
-          </li>
-        </ul>
-        <button class="skill-toggle" id="skill-toggle" type="button" aria-controls="skill-list" aria-expanded="false" hidden>
-          <span class="skill-toggle-mark" aria-hidden="true">∨</span><span class="skill-toggle-label">기술 스택 더보기</span>
-        </button>
+
+        <div class="skill-group">
+          <h3>언어</h3>
+          <ul class="skill-list" role="list">
+            <li>
+              <div class="skill-heading">
+                <h4>Java</h4><span class="rating"><span class="sr-only">숙련도 </span>4/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>여러 프로젝트에서 백엔드 개발의 주력 언어로 사용했습니다. 꾸준히 알고리즘 문제를 풀며 필요한 연산에 따라 자료구조를 선택해 활용합니다.</p>
+                <div class="skill-links"><a href="#hyanghae">향해</a><a href="#deokhugam">덕후감</a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>백엔드</h3>
+          <ul class="skill-list" role="list">
+            <li>
+              <div class="skill-heading">
+                <h4>Spring Boot</h4><span class="rating"><span class="sr-only">숙련도 </span>4/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>여러 프로젝트에서 REST API를 구현했으며, 계층별 책임과 도메인 간 의존 관계를 고려해 개발해 왔습니다.</p>
+                <div class="skill-links">
+                  <a href="https://j00d.tistory.com/33">데이터 검증 위치</a>
+                  <a href="https://j00d.tistory.com/34">서비스와 다른 도메인의 Repository 간 의존</a>
+                  <a href="https://j00d.tistory.com/32">도메인 간 참조 방향</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="skill-heading">
+                <h4>Spring Data JPA</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>여러 프로젝트에서 엔티티와 데이터베이스 테이블을 매핑하고, Repository를 활용해 데이터를 조회하고 관리했습니다.</p>
+                <div class="skill-links"><a href="#deokhugam">덕후감</a></div>
+              </div>
+            </li>
+            <li>
+              <div class="skill-heading">
+                <h4>QueryDSL</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>조회 조건을 조합하는 동적 쿼리를 작성한 경험이 있습니다. 덕후감에서는 기간, 정렬 방향, 커서에 따라 순위 조회 쿼리를 구성했습니다.</p>
+                <div class="skill-links"><a href="#deokhugam-ranking">덕후감 순위 조회</a></div>
+              </div>
+            </li>
+            <li>
+              <div class="skill-heading">
+                <h4>Spring Batch</h4><span class="rating"><span class="sr-only">숙련도 </span>2/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>외부 콘텐츠의 수집·적재 과정에서 처리 상태와 실행 이력을 관리하기 위해 Spring Batch를 도입했습니다. 데이터 제공 시점을 고려해 수집 일정을 설정했습니다.</p>
+                <div class="skill-links"><a href="#mopl-batch">모두의 플리 데이터 수집</a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>데이터베이스</h3>
+          <ul class="skill-list" role="list">
+            <li>
+              <div class="skill-heading">
+                <h4>SQL</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>JOIN, 서브쿼리, 집계 함수를 활용해 필요한 데이터를 조회할 수 있습니다. 향해 프로젝트에서는 추천 쿼리의 연산 범위를 줄이고 변경 전후의 결과와 응답 시간을 비교했습니다.</p>
+                <div class="skill-links"><a href="#hyanghae-sql">향해 추천 쿼리 개선</a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>인프라·배포</h3>
+          <ul class="skill-list" role="list">
+            <li>
+              <div class="skill-heading">
+                <h4>AWS</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>ECS와 ECR을 활용해 배포 환경을 구성하고, 예상 비용과 요구 사양을 비교해 인프라를 선정했습니다. 인스턴스의 가용 메모리 부족으로 발생한 ECS 배포 문제를 해결한 경험이 있습니다.</p>
+                <p class="skill-detail">GitHub Actions에서 IAM OIDC를 통해 AWS 역할을 사용하도록 구성했습니다.</p>
+                <div class="skill-links">
+                  <a href="#mopl-resources">모두의 플리 인프라 설계</a>
+                  <a href="#mopl-ecs">ECS 배포 장애 진단</a>
+                  <a href="#mopl-cicd">IAM OIDC 연동 사례</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="skill-heading">
+                <h4>Docker</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>Docker를 활용해 개발에 필요한 데이터베이스 환경을 구성하고, 애플리케이션을 이미지로 빌드하여 배포한 경험이 있습니다.</p>
+                <div class="skill-links"><a href="#mopl-cicd">모두의 플리 빌드·배포</a></div>
+              </div>
+            </li>
+            <li>
+              <div class="skill-heading">
+                <h4>GitHub Actions</h4><span class="rating"><span class="sr-only">숙련도 </span>3/5</span>
+              </div>
+              <div class="skill-evidence">
+                <p>테스트부터 Docker 이미지 빌드, AWS 배포까지 CI/CD 워크플로를 직접 구성했습니다. 통합 테스트 환경과 테스트 커버리지 확인 과정도 자동화했습니다.</p>
+                <div class="skill-links"><a href="#mopl-cicd">모두의 플리 CI/CD</a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-tools">
+          <h3>프로젝트 활용 기술 및 도구</h3>
+          <ul role="list">
+            <li><a href="#hyanghae-reuse">PostgreSQL</a>, MySQL, <a href="#zipdaum-cache">Redis</a></li>
+            <li><a href="#deokhugam-ranking">Spring Scheduler</a></li>
+            <li>Jenkins</li>
+            <li><a href="#melly-polling">React, TypeScript</a></li>
+            <li>Git, Codex</li>
+          </ul>
+        </div>
       </div>
     </section>
 
