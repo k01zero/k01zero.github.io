@@ -1,0 +1,1 @@
+import{r as e}from"./cn-bzSXBVYE.js";import{C as t,m as n}from"./main-pxU3JlQy.js";import{t as r}from"./useEnterAfterLogin-BXIQf87I.js";var i=e();function a(){let e=r();return(0,i.jsx)(`div`,{className:t,children:(0,i.jsx)(n,{onSignedUp:e})})}export{a as default};

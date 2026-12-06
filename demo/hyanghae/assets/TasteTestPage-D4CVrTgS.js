@@ -1,0 +1,1 @@
+import{r as e}from"./cn-bzSXBVYE.js";import{Ct as t,S as n,U as r}from"./Button-DLgd57tO.js";import{t as i}from"./taste-BJMo7LxK.js";import{c as a,n as o}from"./mapEntryState-CSjVrgro.js";var s=e();function c(){let e=r(),c=t();return(0,s.jsx)(i,{onComplete:t=>{if(!t){e(n.HOME);return}c.removeQueries({queryKey:a.exploration()}),e(n.HOME,{state:o()})}})}export{c as default};

@@ -1,0 +1,140 @@
+/* 결제 — 결제 코드(P-06a · P-06) · 결제 요청 확인(P-06c · P-06e) · 결제 중(P-06d) · 결제 완료(P-07) · 거래 상세(P-08) */
+
+.pay-mock { margin-right: 12px; }
+.pay-mx { margin: 0 16px; }
+/* AmountText — 큰 금액 덩어리는 42dp(작은 '원'이 4dp 내려감) */
+.pay-amt { height: 42px; }
+
+/* ── P-06a 본인 확인 ── */
+.pay-pin { padding: 32px 16px 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pay-pin-title { white-space: pre-line; }
+.pay-pin p { margin-top: 6px; }
+.pay-pin .pin-dots { margin-top: 32px; }
+
+/* ── P-06 결제 코드 ── */
+.pay-col { padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pay-codecard { align-self: stretch; margin-top: 20px; padding-top: 20px; border-radius: 20px; background: #fff; display: flex; flex-direction: column; align-items: center; }
+.pay-bar { display: block; width: calc(100% - 28px); height: 52px; }
+.pay-num { margin-top: 16px; min-height: 24px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.pay-num-v { font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: .1em; color: var(--text1); font-variant-numeric: tabular-nums; }
+.pay-qr { display: block; width: 200px; height: 200px; margin-top: 8px; }
+.pay-timer { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; }
+.pay-left { min-width: 50px; text-align: center; }
+.pay-hint { margin-top: 16px; }
+.pay-auth, .pay-msg { display: flex; flex-direction: column; align-items: center; }
+.pay-auth { padding-top: 72px; }
+.pay-msg { padding-top: 96px; }
+.pay-lock { width: 72px; height: 72px; border-radius: 50%; background: var(--surface-variant); color: var(--text2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.pay-lock svg { width: 32px; height: 32px; }
+.pay-auth .t-body-m, .pay-msg .t-body-m { margin-top: 6px; }
+
+/* ── P-06c 결제 요청 확인 ── */
+.pay-req { padding: 0 16px; }
+.pay-req-head { padding-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.pay-due { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.pay-due-v { min-width: 44px; text-align: left; transition: color .2s; }
+.pay-ring { width: 20px; height: 20px; }
+.pay-ring circle { fill: none; stroke-width: 2; }
+.pay-ring .tr { stroke: var(--surface-high); }
+.pay-ring .arc { stroke: var(--primary); transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke .2s; }
+.pay-ring .arc.warn { stroke: var(--warning); }
+.pay-ring.grey .tr, .pay-ring.grey .arc { stroke: var(--text3); }
+.pay-art { max-width: 320px; margin: 24px auto 20px; }
+.pay-art.swap .card-art { animation: pay-fade .2s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes pay-fade { from { opacity: 0; } }
+.pay-cards { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+.pay-crow {
+  position: relative; border-radius: 20px; padding: 12px 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline-variant);
+  cursor: pointer; overflow: hidden; transition: transform .2s cubic-bezier(.2, 0, 0, 1), background-color .2s;
+}
+.pay-crow.lg { padding: 16px; }
+.pay-crow.on { background: var(--primary-container); box-shadow: inset 0 0 0 2px var(--primary); transform: scale(1.03); }
+.pay-crow.grow { animation: pay-grow .2s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes pay-grow { from { transform: scale(1); } }
+.pay-crow.off { opacity: .5; cursor: default; }
+.pay-crow.shake { animation: pay-shake .25s .2s linear both; }
+@keyframes pay-shake { 20% { translate: 3px 0; } 44% { translate: -3px 0; } 68% { translate: 2px 0; } 88% { translate: -2px 0; } 100% { translate: 0 0; } }
+.pay-crow-top { display: flex; align-items: center; gap: 12px; }
+.pay-crow .card-thumb { width: 40px; }
+.pay-crow.lg .card-thumb { width: 72px; border-radius: 6px; }
+.pay-crow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pay-crow-name { align-self: stretch; }
+.pay-crow.lg .pay-crow-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pay-pick { display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.pay-crow-val { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.pay-crow-ben { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pay-gap { margin-top: 12px; text-align: center; }
+.pay-gap b { font-weight: 700; }
+.pay-months, .pay-declined { margin-top: 12px; }
+.pay-foot .btn-text.pay-reject { width: 100%; }
+
+/* ── P-06d 결제 중 — 파란 판 위 캐릭터 원반 ── */
+.pay-wait { position: absolute; inset: 0; background: var(--primary); overflow: hidden; z-index: 5; }
+.pay-wait-in { position: absolute; inset: 0; }
+.pay-halo {
+  position: absolute; left: 50%; top: 210.8px; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%;
+  background: var(--primary-container); opacity: 0;
+  animation: pay-halo-in .3s .2s cubic-bezier(.2, 0, 0, 1) forwards, pay-breathe .5s .2s cubic-bezier(.4, 0, .2, 1) infinite alternate;
+}
+.vp[data-theme="dark"] .pay-halo { background: #fff; }
+@keyframes pay-halo-in { to { opacity: .16; } }
+@keyframes pay-breathe { from { transform: scale(.96); } to { transform: scale(1.04); } }
+.pay-disc {
+  position: absolute; left: 50%; top: 290.8px; width: 160px; height: 160px; margin-left: -80px; border-radius: 50%; background: var(--surface);
+  animation: pay-disc-in .4s cubic-bezier(.2, 0, 0, 1) both;
+}
+@keyframes pay-disc-in { from { opacity: 0; transform: scale(.92); } }
+.pay-yc { position: absolute; left: 16px; top: 16px; width: 128px; height: 128px; border-radius: 50%; overflow: hidden; background: var(--primary-container); }
+.pay-yc img { position: absolute; width: 157.44px; height: 173.73px; left: -24.29px; top: 15.78px; max-width: none; }
+.pay-wring { position: absolute; inset: 0; width: 160px; height: 160px; transform: rotate(-90deg); }
+.pay-wring circle { fill: none; stroke: var(--primary); stroke-width: 4; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: pay-ring .22s .2s cubic-bezier(.2, 0, 0, 1) forwards; }
+@keyframes pay-ring { to { stroke-dashoffset: 0; } }
+.pay-wait-title { position: absolute; left: 16px; right: 16px; top: 545.2px; text-align: center; color: var(--on-primary); }
+.pay-pill {
+  position: absolute; left: 50%; top: 585.2px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px;
+  background: var(--surface); color: var(--text1); white-space: nowrap;
+}
+.pay-wait.still .pay-halo { animation: none; opacity: .16; transform: scale(1.04); }
+.pay-wait.still .pay-disc { animation: none; }
+.pay-wait.still .pay-wring circle { animation: none; stroke-dasharray: none; }
+/* 파란 판 위에서는 아래 제스처 막대도 흰색(원본 시스템 막대) */
+.vp:has(.scr:not(.hidden) > .pay-wait) .gesture::after { background: #fff; }
+
+/* ── P-07 결제 완료 ── */
+.pay-done-head { padding: 16px 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.pay-done-head .yamu { margin-bottom: 12px; }   /* 6 띄움 + 줄 간격 6 */
+.pay-done-rows { padding: 8px 16px 12px; }
+.pay-kv48 { min-height: 48px; }
+.pay-kv52 { min-height: 52px; padding: 6px 0; }   /* 두 줄 + 위아래 6 */
+.pay-done-rows .kv .v.cp, .pay-dt-sec .kv .v.cp { color: var(--primary); }
+.pay-done-rows .kv .k .row { color: var(--text2); }
+.pay-done-rows .kv svg { width: 24px; height: 24px; }
+.pay-done-more { padding: 4px 24px 0; text-align: center; }
+.pay-chip {
+  position: absolute; z-index: 4; padding: 4px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary);
+  font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s cubic-bezier(.2, 0, 0, 1);
+}
+.pay-chip.in { opacity: 1; transform: scale(1); }
+.pay-chip.fly { transition: transform .65s cubic-bezier(.4, 0, .2, 1), opacity .2s; }
+.pay-chip.out { opacity: 0; }
+.pay-roll { display: inline-block; height: 22px; overflow: hidden; vertical-align: top; }
+.pay-roll > span { display: block; animation: pay-roll .62s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes pay-roll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+/* ── P-08 거래 상세 ── */
+.pay-dt-head { padding: 12px 16px 24px; }
+.pay-dt-amt { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.pay-dt-amt .amount { display: block; }
+.pay-dt-sec { padding: 12px 16px; }
+.pay-dt-card { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.pay-dt-cv { display: flex; align-items: center; gap: 4px; max-width: 200px; min-width: 0; }
+.pay-dt-cv .ellipsis { min-width: 0; }
+.pay-l4 { flex: none; white-space: nowrap; }
+.pay-rank { text-align: right; padding-bottom: 4px; }
+.pay-memo { display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer; position: relative; }
+.pay-memo-v { flex: 1; min-width: 0; text-align: right; padding: 8px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pay-memo svg { width: 24px; height: 24px; color: var(--text3); }
+.pay-dt-title { display: flex; align-items: center; gap: 6px; padding: 8px 0; }
+.pay-dt-cancel { padding-top: 8px; text-align: center; }
+.pay-dt-cancel .btn-text { color: var(--text2); }

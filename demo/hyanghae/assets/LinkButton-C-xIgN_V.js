@@ -1,0 +1,1 @@
+import{r as e,t}from"./cn-bzSXBVYE.js";import{F as n,n as r}from"./Button-DLgd57tO.js";var i=e();function a({className:e,variant:a,size:o,fullWidth:s,...c}){return(0,i.jsx)(n,{className:t(r({variant:a,size:o,fullWidth:s}),e),...c})}export{a as t};

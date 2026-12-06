@@ -1,0 +1,63 @@
+/* 홈 · 알림 · 혜택 한도 */
+
+/* H-01 홈 */
+.home .greet { padding: 8px 20px 20px; }
+.home .greet .t-sub { margin-top: 4px; }
+.home .greet h1 { font-size: 24px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; }
+.bhero {
+  position: relative; margin: 0 16px 12px; border-radius: 24px; background: var(--hero); color: var(--on-hero);
+  padding: 20px 20px 16px; overflow: hidden; transition: transform .25s cubic-bezier(.34, 1.4, .64, 1);
+}
+.bhero:active { transform: scale(.97); transition-duration: .12s; }
+.bhero:has(.pile[data-pressing]):active { transform: none; }   /* 동전을 누를 땐 카드가 눌리지 않게 */
+.bhero .rpl { display: none; }
+.hero-head { display: flex; align-items: center; }
+.hero-head .ttl { flex: 1; font-size: 17px; line-height: 24px; font-weight: 700; color: rgba(255,255,255,.88); }
+.hero-head .more { display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--on-hero-muted); margin-left: 8px; }
+.hero-head .more svg { width: 20px; height: 20px; }
+.hero-row { display: flex; align-items: flex-end; }
+.hero-left { flex: 1; min-width: 0; padding-top: 12px; }
+.hero-amt { color: var(--on-hero); display: block; }
+.hero-amt .u { font-size: .6em; font-weight: 600; margin-left: .12em; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hchip { font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.16); color: var(--on-hero); }
+.hchip.dashed { background: none; outline: 1px dashed rgba(255,255,255,.75); outline-offset: -1px; }
+.bhero .pile { width: 116px; height: 92px; margin-left: 8px; flex: none; position: relative; }
+.hero-cells { display: flex; gap: 6px; margin-top: 12px; }
+.hcell { flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 12px; background: rgba(255,255,255,.16); padding: 8px 10px; }
+.hcell .t-body-s { color: var(--on-hero-muted); }
+.hcell .t-label-l { color: var(--on-hero); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hcell .t-label-l.muted { color: var(--on-hero-muted); }
+.bhero .sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%); background-size: 260% 100%; background-position: 120% 0; }
+.bhero .sheen.go { animation: sheen .9s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes sheen { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -20% 0; } }
+
+.home .fc h2 { margin-bottom: 8px; }
+.fc-row { display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
+.fc-row > span:first-child { font-size: 14px; line-height: 20px; color: var(--text3); }
+.fc-amt { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.missed { padding: 16px 0 8px; }
+.missed h2 { padding: 0 20px; }
+.tiles { display: flex; gap: 12px; padding: 12px 20px 0; overflow-x: auto; scrollbar-width: none; scroll-padding: 0 20px; }
+.tiles::-webkit-scrollbar { display: none; }
+.tile { flex: none; width: 148px; display: flex; flex-direction: column; text-align: left; border-radius: 12px; }
+.tile .card-art { margin-bottom: 10px; }
+.tile .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.missed-cta { padding: 24px 20px 12px; }
+
+/* H-02 알림 */
+.noti-group { padding: 10px 20px 10px; font-size: 13px; line-height: 18px; color: var(--text3); }
+.noti-item { position: relative; padding: 12px 20px 12px; overflow: hidden; }
+.noti-item.line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--outline-variant); }
+.noti-time { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--text3); }
+.noti-time .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.noti-title { margin-top: 2px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.noti-body { font-size: 14px; line-height: 20px; color: var(--text2); }
+
+/* H-05 혜택 한도 */
+.lim-head { padding-top: 24px; padding-bottom: 16px; }
+.lim-head .amount { display: block; margin-top: 4px; }
+.lim-row { min-height: 64px; }
+.lim-row .ttl { display: flex; align-items: center; }

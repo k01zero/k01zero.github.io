@@ -1,0 +1,105 @@
+.project-stack-groups {
+  margin-top: clamp(1.4rem, 4vw, 2.65rem);
+}
+
+.project-stack-groups h2 { font-size: 1.08rem; font-weight: 800; }
+.project-stack-groups dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .25rem 1.4rem;
+  margin-top: .55rem;
+}
+
+.project-stack-groups dl > div { padding: .45rem 0 .35rem; border-top: 1px solid var(--line); }
+.project-stack-groups dt { color: var(--secondary); font-size: .8rem; font-weight: 700; }
+.project-stack-groups dd { color: var(--ink); font-size: .94rem; font-weight: 700; }
+
+.architecture {
+  --route-service: #194dcf;
+  --route-images: #7f4b09;
+  --route-deploy: #704087;
+  --route-monitor: #14625d;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding-top: clamp(.9rem, 2.5vw, 1.35rem);
+  border-top: 2px solid var(--line);
+}
+
+.architecture .project-case-group-title { margin-bottom: .45rem; }
+.architecture-intro { max-width: 55rem; color: var(--secondary); }
+.architecture-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem .55rem; }
+.architecture-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  padding: .42rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.architecture-toggle:hover { border-color: var(--blue); }
+.architecture-toggle[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-wash); color: var(--blue-hover); }
+.architecture-check { visibility: hidden; width: .85rem; font-size: .82rem; }
+.architecture-toggle[aria-pressed="true"] .architecture-check { visibility: visible; }
+.architecture-diagram {
+  display: block;
+  width: min(100%, 64rem);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.architecture-boundary { stroke-width: 1.25; stroke: #9cadc6; fill: var(--band); }
+.architecture-boundary.host { fill: #eff4fc; }
+.architecture-boundary.compose { fill: #f7faff; }
+.architecture-boundary.external, .architecture-boundary.collector { stroke-dasharray: 5 4; }
+.architecture-boundary-label { fill: #3e4e68; font-size: 14px; font-weight: 800; }
+.architecture-node rect { fill: var(--paper); stroke: #9cadc6; stroke-width: 1.15; }
+.architecture-node text { text-anchor: middle; }
+.architecture-node-title { fill: var(--ink); font-size: 17.5px; font-weight: 800; }
+.architecture-node-detail { fill: #49566b; font-size: 13px; }
+.architecture [data-route="service"] { --edge-color: var(--route-service); }
+.architecture [data-route="images"] { --edge-color: var(--route-images); }
+.architecture [data-route="deploy"] { --edge-color: var(--route-deploy); }
+.architecture [data-route="monitor"] { --edge-color: var(--route-monitor); }
+.architecture marker path { fill: var(--edge-color); }
+.architecture-edge path { fill: none; stroke: var(--edge-color); stroke-width: 2.1; stroke-linejoin: round; }
+.architecture-edge[data-route="images"] path { stroke-dasharray: 7 4; }
+.architecture-edge[data-route="deploy"] path { stroke-dasharray: 3 3; }
+.architecture-edge[data-route="monitor"] path { stroke-dasharray: 9 3 2 3; }
+.architecture-edge text {
+  fill: var(--edge-color);
+  stroke: var(--paper);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.architecture-edge.is-muted { opacity: .23; }
+.architecture-diagram:not([data-view="all"]) .architecture-edge:not(.is-muted) path { stroke-width: 2.9; }
+.architecture-diagram[data-view="service"] { --active-route: var(--route-service); }
+.architecture-diagram[data-view="images"] { --active-route: var(--route-images); }
+.architecture-diagram[data-view="deploy"] { --active-route: var(--route-deploy); }
+.architecture-diagram[data-view="monitor"] { --active-route: var(--route-monitor); }
+.architecture-node.is-current rect { stroke: var(--active-route); stroke-width: 2.6; }
+.architecture-boundary.is-current { stroke: var(--active-route); stroke-width: 2; stroke-dasharray: 5 3; }
+.architecture-panel { max-width: 64rem; margin-top: .7rem; padding: .7rem .9rem; border-inline-start: 3px solid var(--blue); background: var(--band); }
+.architecture-panel p { max-width: 64rem; margin-top: .32rem; color: var(--secondary); }
+.architecture-panel h3 { font-size: 1rem; font-weight: 800; }
+.architecture-panel strong { margin-inline-end: .2em; color: var(--ink); }
+
+@media (max-width: 60rem) {
+  .architecture-diagram { max-width: 26rem; margin-inline: auto; }
+}
+
+@media (max-width: 45rem) {
+  .project-stack-groups dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .75rem; }
+  .architecture-toggle { padding-inline: .52rem; font-size: .85rem; }
+}

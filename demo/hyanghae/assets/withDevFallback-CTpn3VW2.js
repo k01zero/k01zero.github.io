@@ -1,0 +1,1 @@
+import{c as e,h as t,s as n}from"./Button-DLgd57tO.js";async function r(r,i,a){try{return await i()}catch(i){let o=n(i)&&e(i.status);if(!t.isDev||!o)throw i;return console.warn(`[${r}] 백엔드에 닿지 못해 개발용 대체 데이터를 씁니다. 실제 값이 아닙니다.`),a()}}export{r as t};

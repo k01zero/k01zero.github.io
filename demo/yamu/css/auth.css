@@ -1,0 +1,171 @@
+/* 시작 · 가입 · 계좌 · 카드 연결 · 가입 첫날 홈 (auth.js · link.js) — 클래스는 모두 au- */
+
+/* 휴대폰 숫자 키보드(Gboard) 색 — 시스템 화면이라 앱 색과 따로 */
+.vp { --au-ime-bg: #EFEDF7; --au-ime-key: #FFFFFF; --au-ime-fn: #DDE2F9; --au-ime-ink: #1F1F21; --au-ime-dim: #8E8E93; --au-sms-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+.vp[data-theme="dark"] { --au-ime-bg: #1E1D22; --au-ime-key: #38373D; --au-ime-fn: #3A4257; --au-ime-ink: #E6E6EA; --au-ime-dim: #8A8A90; --au-sms-shadow: 0 3px 12px rgba(0, 0, 0, .5), 0 0 0 1px var(--outline-variant); }
+
+/* ── 공통 ── */
+.au-top { flex: none; background: var(--surface); }
+.au-pad { padding: 0 16px; }
+.au-pre { white-space: pre-line; }
+.au-wide { width: 100%; }
+.au-gap6 { height: 6px; } .au-gap28 { height: 28px; } .au-gap32 { height: 32px; }
+.au-tf { display: block; }
+.au-tf .help { margin-top: 0; }   /* index.html의 .help(옆 설명용) 여백이 섞이지 않게 */
+.au-tf .help:empty { display: none; }
+.au-err { padding-top: 4px; color: var(--error); }
+.au-err:empty { display: none; }
+.au-notice { border-radius: 12px; padding: 16px; background: var(--warning-container); color: var(--on-warning-container); font-size: 14px; line-height: 20px; }
+.au-pop-late { animation-delay: .22s !important; }
+.au-swap { animation: scr-in .2s cubic-bezier(.2, 0, 0, 1) both; }
+.appbar.au-logo-c { justify-content: center; }
+.appbar.au-logo-c .logo { height: 16px; }
+
+/* 문자 알림 — 상태 표시줄 아래 8 · 양옆 12 */
+.au-sms {
+  position: absolute; left: 12px; right: 12px; top: 32px; z-index: 5; padding: 16px; border-radius: 16px; cursor: pointer;
+  background: var(--surface); box-shadow: var(--au-sms-shadow); animation: au-sms-in .32s cubic-bezier(.2, 0, 0, 1) both;
+}
+.au-sms .t-body-m { margin-top: 4px; }
+.au-sms.seen { animation: none; }
+.au-sms.out { animation: au-sms-out .25s cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
+@keyframes au-sms-in { from { transform: translateY(-140%); opacity: 0; } }
+@keyframes au-sms-out { to { transform: translateY(-140%); opacity: 0; } }
+
+/* 인증번호 · 1원 숫자 칸 */
+.au-code { display: flex; gap: 8px; cursor: text; }
+.au-code i {
+  width: 44px; height: 52px; border-radius: 12px; background: var(--surface-variant); display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 24px; line-height: 30px; font-weight: 700; color: var(--text1); box-shadow: inset 0 0 0 1px transparent; font-variant-numeric: tabular-nums;
+}
+.au-code i.on { box-shadow: inset 0 0 0 1px var(--primary); }
+.au-code i.err { box-shadow: inset 0 0 0 1px var(--error); }
+.au-timer { display: flex; align-items: center; min-height: 18px; }
+.au-timer .quiet-link { margin-right: -4px; }
+
+/* 휴대폰 숫자 키보드 — 칸을 누르면 올라오고, 아래 버튼은 그 위로 */
+.keypad.au-ime { display: none; background: var(--au-ime-bg); color: var(--au-ime-ink); }
+.scr.au-ime-on .keypad.au-ime { display: block; }
+.scr.no-bar.au-ime-on { padding-bottom: 0; }
+.au-ime-bar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: var(--au-ime-ink); }
+.au-ime-bar svg { width: 24px; height: 24px; fill: currentColor; }
+.au-ime-bar svg:nth-child(3) { width: 28px; }
+.au-ime-bar svg.dim { color: var(--au-ime-dim); }
+.au-ime-keys { display: grid; grid-template-columns: repeat(3, 94px); gap: 6px 7px; justify-content: center; }
+.keypad.au-ime .key {
+  height: 53px; border-radius: 27px; background: var(--au-ime-key); color: var(--au-ime-ink);
+  font-family: Roboto, "Segoe UI", Arial, sans-serif; font-size: 28px; line-height: 34px; font-weight: 400; transition: filter .1s;
+}
+.keypad.au-ime .key.fn { background: var(--au-ime-fn); }
+.keypad.au-ime .key svg { width: 26px; height: 26px; }
+.keypad.au-ime .key.pressed { background: var(--au-ime-key); filter: brightness(.9); }
+.keypad.au-ime .key.fn.pressed { background: var(--au-ime-fn); }
+.au-ime-nav { height: 53px; display: flex; align-items: flex-start; justify-content: space-between; padding: 19px 31px 0; }
+.au-ime-nav button { width: 24px; height: 24px; color: var(--au-ime-ink); }
+.au-ime-nav svg { width: 24px; height: 24px; fill: var(--au-ime-ink); }
+
+/* index.html의 휴대폰 옆 버튼(.device .key)이 키패드 키에 섞이지 않게 — 위치 · 색을 되돌림 */
+.vp .au-kp .keypad .key, .vp .keypad.au-ime .key { position: relative; top: auto; right: auto; width: auto; display: flex; }
+.vp .au-kp .keypad .key { border-radius: 0; background: transparent; }
+.vp .au-kp .keypad .key.pressed { background: var(--ripple); }
+
+/* 간편 비밀번호 몸통 */
+.au-pin { padding: 0 16px; text-align: center; }
+.au-pin .au-pin-sub { margin-top: 6px; }
+.au-pin.start { text-align: left; }
+.au-pin.start .au-pin-sub { margin-top: 8px; }
+.au-pin .pin-dots { margin-top: 32px; }
+.au-pin.start .pin-dots { justify-content: center; }
+.au-kp .keypad.grey { background: var(--background); padding-bottom: 23px; }   /* 원본 A-06 키패드 바탕 = background(다크에서 surface-variant와 다름) */
+.scr.no-bar:has(.au-kp .keypad.grey) { padding-bottom: 0; }   /* 회색 키패드는 제스처 막대 밑까지 */
+
+/* 가운데 캐릭터 메시지 · 첫 화면 */
+.au-center, .au-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 16px 0; }
+.au-center h1 { margin-top: 32px; }
+.au-center p, .au-welcome p { margin-top: 8px; }
+.au-welcome { padding-top: 64px; }
+.au-welcome h1 { margin-top: 36px; }
+.au-splash { flex: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 24px; }
+
+/* A-04 약관 */
+.au-term { display: flex; align-items: center; min-height: 48px; }
+.au-term.all { min-height: 64px; }
+.au-term-hit { position: relative; overflow: hidden; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; text-align: left; }
+.au-term-doc { margin-right: -12px; color: var(--text3); }
+.au-term-line { margin-top: 4px; }
+.au-sec { padding: 16px 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text3); }
+.au-doc h2 { margin: 12px 0 8px; }
+.au-doc h2.first { margin-top: 0; }
+.au-doc p { margin: 0 0 12px; }
+
+/* C-01 계좌 고르기 · 결제 계좌 */
+.au-searching { display: flex; flex-direction: column; align-items: center; padding: 72px 0 48px; text-align: center; }
+.au-searching p { margin-top: 16px; }
+.au-sel, .au-radio-row { position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; text-align: left; }
+.au-sel.two { min-height: 72px; }
+.au-slot { width: 56px; flex: none; display: flex; justify-content: center; }
+.au-bank {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--surface-variant); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; line-height: 16px; font-weight: 600; color: var(--text2); flex: none;
+}
+.au-sel-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.au-sel-t { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.au-sel-t > span:last-child { flex: none; }
+.au-radio { position: relative; width: 20px; height: 20px; margin: 2px; border-radius: 50%; border: 2px solid var(--outline); flex: none; transition: border-color .15s; }
+.au-radio.on { border-color: var(--primary); }
+.au-radio.on::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--primary); }
+
+/* C-03 카드 등록 */
+.au-art .card-art { border-radius: 12px; }
+.kv.au-kv32 { min-height: 32px; }
+
+/* B-06 월급 · 고정 지출 */
+.au-grp { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text3); }
+.au-sk48 { height: 48px; margin-bottom: 12px; border-radius: 12px; }
+.au-sk56 { height: 56px; margin-bottom: 12px; border-radius: 12px; }
+.au-sheet .list-row.dense { min-height: 56px; }
+.au-row .val .v.cp, .au-acc .val .v.cp { color: var(--primary); }   /* '정하기' · '선택'은 파란 글씨 */
+
+/* B-07 첫 분석 */
+.au-fc-label { min-height: 24px; display: flex; align-items: center; }
+.au-divider { height: 1px; background: var(--outline-variant); margin: 10px 0 11px; }
+.au-today { max-width: 180px; margin-left: 12px; }
+
+/* H-01d 가입 첫날 홈 */
+.au-greet { padding: 8px 20px 20px; }
+.au-greet h1 { font-size: 24px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; }
+.au-greet .t-sub { margin-top: 4px; }
+.au-hero {
+  position: relative; overflow: hidden; margin: 0 16px 12px; padding: 20px 20px 16px; border-radius: 24px;
+  background: var(--hero); color: var(--on-hero); transition: transform .25s cubic-bezier(.34, 1.4, .64, 1);
+}
+.au-hero:active { transform: scale(.97); transition-duration: .12s; }
+.au-hero .rpl { display: none; }
+.au-hero-head { display: flex; align-items: center; }
+.au-hero-head .ttl { flex: 1; font-size: 17px; line-height: 24px; font-weight: 700; color: rgba(255, 255, 255, .88); }
+.au-hero-head .more { display: flex; align-items: center; margin-left: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--on-hero-muted); }
+.au-hero-head .more svg { width: 20px; height: 20px; }
+.au-hero-amt { display: block; margin-top: 12px; color: var(--on-hero); }
+.au-hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.au-hchip { font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px 10px; border-radius: 12px; background: rgba(255, 255, 255, .16); color: var(--on-hero); }
+.au-fc h2 { margin-bottom: 0; }
+.au-fc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; }
+.au-fc-row > span { font-size: 14px; line-height: 20px; color: var(--text3); }
+.au-fc-amt { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.au-fc-hint {
+  position: relative; overflow: hidden; width: 100%; margin-top: 12px; min-height: 48px; display: flex; align-items: center; gap: 4px;
+  padding: 8px 8px 8px 14px; border-radius: 12px; background: var(--primary-container); color: var(--on-primary-container); font-size: 14px; line-height: 20px; text-align: left;
+}
+.au-fc-hint span { flex: 1; }
+.au-fc-hint svg { width: 24px; height: 24px; }
+.au-missed { padding-top: 16px; padding-bottom: 8px; }
+.au-missed h2 { padding: 0 20px; }
+.au-tiles { display: flex; gap: 12px; padding: 12px 20px 0; overflow-x: auto; scrollbar-width: none; }
+.au-tiles::-webkit-scrollbar { display: none; }
+.au-tile { position: relative; overflow: hidden; flex: none; width: 148px; display: flex; flex-direction: column; padding-bottom: 8px; border-radius: 8px; text-align: left; }
+.au-tile .card-art { margin-bottom: 10px; border-radius: 8px; }
+.au-tile .ellipsis { display: block; }
+.au-tile-v { margin-top: 2px; }
+.au-tile-bar { position: relative; display: block; height: 6px; margin: 6px 0 4px; border-radius: 3px; background: var(--surface-variant); overflow: hidden; }
+.au-tile-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--primary); }
+.au-missed-cta { padding: 8px 20px 12px; }

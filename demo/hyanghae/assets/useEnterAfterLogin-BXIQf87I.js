@@ -1,0 +1,1 @@
+import{Ct as e,S as t,U as n}from"./Button-DLgd57tO.js";import{n as r}from"./taste-BJMo7LxK.js";function i(){let i=n(),a=e();return e=>{a.fetchQuery(r()).then(n=>i(n.completed?e:t.TASTE_TEST,{replace:!0})).catch(()=>i(e,{replace:!0}))}}export{i as t};

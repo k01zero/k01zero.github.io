@@ -20,15 +20,15 @@ function galleryButton(text, label, className) {
   return button;
 }
 
-function projectVisual(screen, inViewer = false) {
+function projectVisual(screen, eager = false) {
   const image = element('img', 'project-screen');
   image.alt = screen.alt;
   image.width = screen.width;
   image.height = screen.height;
-  image.loading = inViewer ? 'eager' : 'lazy';
+  image.loading = eager ? 'eager' : 'lazy';
   image.decoding = 'async';
   image.draggable = false;
-  image.src = screen.src;
+  image.src = new URL(screen.src, new URL('/', location.href)).href;
   return image;
 }
 
@@ -97,7 +97,7 @@ for (const button of document.querySelectorAll('[data-award-photo]')) {
   });
 }
 
-function projectGallery(project) {
+function projectGallery(project, { eagerFirst = false } = {}) {
   const screens = project.screens;
   const multiple = screens.length > 1;
   const gallery = element('div', multiple ? 'gallery gallery-carousel' : 'gallery gallery-single');
@@ -116,7 +116,7 @@ function projectGallery(project) {
     const button = galleryButton('', `${screen.caption} 확대 보기`, 'gallery-open');
     button.setAttribute('aria-haspopup', 'dialog');
     frame.dataset.format = screen.ratio;
-    frame.append(projectVisual(screen), button);
+    frame.append(projectVisual(screen, eagerFirst && index === 0), button);
     button.addEventListener('click', () => {
       if (index === current) openViewer();
       else select(index);

@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-Dm8Gvr0D.js";import{i as t}from"./cn-bzSXBVYE.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)(null);e!==r&&(i(e),t())}async function i(e,t){let n=await e(0,100),r=[...t(n)],i=n.size>0?n.size:100,a=Math.ceil(n.totalElements/i);for(let n=1;n<a;n+=1){let i=await e(n,100);r.push(...t(i))}return r}export{r as n,i as t};

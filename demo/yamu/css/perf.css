@@ -1,0 +1,54 @@
+/* 실적관리 — 실적 관리(R-01) · 카드 실적(R-02) · 계산 근거(R-03) */
+
+/* ── 게이지 — 0에서 0.7초 동안 차오름 ── */
+.perf-g i { transition: width .7s cubic-bezier(.2, 0, 0, 1); }
+/* 계단 게이지(TierStepper) — 높이 12, 점 반지름 5, 막대 6 */
+.perf-step-bar { position: relative; height: 12px; }
+.perf-step .in { position: absolute; left: 5px; right: 5px; top: 0; bottom: 0; }
+.perf-step .tr { position: absolute; left: -3px; right: -3px; top: 3px; height: 6px; border-radius: 3px; background: var(--outline-variant); }
+.perf-step .fill {
+  position: absolute; left: -3px; top: 3px; height: 6px; padding-right: 6px; box-sizing: content-box; border-radius: 3px;
+  background: var(--primary); transition: width .7s cubic-bezier(.2, 0, 0, 1);
+}
+.perf-step .node {
+  position: absolute; top: 1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 2px var(--outline-variant); transition: background-color .15s, box-shadow .15s;
+}
+.perf-step .node.on { background: var(--primary); box-shadow: none; }
+.perf-step.done .fill, .perf-step.done .node.on { background: var(--success); }
+.perf-step-lb { position: relative; height: 16px; margin-top: 6px; }
+.perf-step-lb span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.perf-step-lb span.end { left: auto !important; right: -5px; transform: none; }
+.perf-step-lb span.on { color: var(--text1); font-weight: 600; }
+
+/* ── R-01 실적 관리 ── */
+.perf-row { position: relative; padding: 14px 0; cursor: pointer; }
+.perf-row.last { padding-bottom: 6px; }
+.perf-l1 { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.perf-name { flex: 1; min-width: 0; }
+.perf-l1 > svg { width: 24px; height: 24px; flex: none; }
+.perf-none { white-space: nowrap; }
+.perf-row .gauge, .perf-row .perf-step { margin-top: 10px; }
+.perf-row .perf-amt { margin-top: 8px; }
+.perf-link { padding: 4px 16px; }
+.perf-link .list-row .chev { flex: none; }
+.perf-last { padding-bottom: 8px; }
+.perf-last.anim { animation: perf-open .2s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes perf-open { from { opacity: 0; transform: translateY(-6px); } }
+.perf-lrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.perf-lmain { flex: 1; min-width: 0; }
+
+/* ── R-02 카드 실적 · R-03 계산 근거 ── */
+.perf-top { padding: 0 16px 20px; }
+.perf-art { max-width: 280px; margin: 24px auto; }
+.perf-big { margin-top: 8px; display: flex; align-items: baseline; gap: 6px; min-height: 44px; }
+.perf-amt42 { height: 42px; }
+.perf-free { margin-top: 10px; }
+.perf-gauge { margin-top: 16px; }
+.perf-state { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+.perf-state > span:first-child { flex: 1; }
+.perf-why { margin-top: 6px; }
+.perf-calc { margin-top: 8px; }
+.perf-only { padding-bottom: 4px; }
+.perf-lad .v.c3 { color: var(--text3); }
+.perf-empty { padding: 48px 16px; text-align: center; }

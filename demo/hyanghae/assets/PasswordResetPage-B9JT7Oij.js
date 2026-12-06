@@ -1,0 +1,1 @@
+import{r as e}from"./cn-bzSXBVYE.js";import{R as t}from"./Button-DLgd57tO.js";import{C as n,d as r,f as i}from"./main-pxU3JlQy.js";var a=e();function o(){let[e]=t(),o=!!e.get(`token`);return(0,a.jsx)(`div`,{className:n,children:o?(0,a.jsx)(i,{}):(0,a.jsx)(r,{})})}export{o as default};
