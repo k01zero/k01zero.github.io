@@ -19,7 +19,7 @@ const projects = [
     period: '2026.08.18 – 2026.09.28', team: '6명', role: '백엔드 · DBA · 인프라 전담',
     contribution: [
       { area: '백엔드', description: '인증·진열대·메모·컬렉션 API와 개인화 추천·노출 기록 기능을 구현했습니다.' },
-      { area: 'DBA', description: 'PostgreSQL에 기준 데이터를 적재했습니다.' },
+      { area: 'DBA', description: '서비스 요구사항에 맞춰 테이블과 테이블 간 관계를 설계하고, 향수 관련 기준 데이터를 PostgreSQL에 적재해 관리했습니다.' },
       { area: '인프라 전담', description: 'EC2 서비스 환경, Jenkins 배포, S3·CloudFront 이미지 제공, 운영 로그·메트릭 수집을 구축했습니다.' }
     ],
     stackGroups: [
@@ -436,7 +436,7 @@ const projects = [
     description: '팬이 대기 순번을 확인하고 차례가 되면 인플루언서와 1:1 영상통화에 입장하는 온라인 팬미팅 플랫폼입니다.',
     period: '2026.07.13 – 2026.08.07', team: '6명', role: '프론트엔드',
     contribution: '공통 API 클라이언트와 팬 대기열 입장·상태 조회 화면을 구현하고 관련 API를 연동했습니다.',
-    stack: ['React', 'TypeScript', 'Fetch API'],
+    stack: ['React', 'TypeScript'],
     screens: [{
       ratio: 'wide', src: 'images/melly.png', width: 1440, height: 900,
       alt: '멜리 팬 대기실의 대기 순번 3번, 예상 대기시간 약 5분, 호출 대기 상태',
