@@ -230,13 +230,12 @@ function projectMetadata(project, includeContribution = true) {
   const metadata = element('dl', 'project-meta');
   const fields = [['기간', project.period], ['팀 규모', project.team], ['역할', project.role]];
   if (includeContribution) {
-    const contributionRate = project.contributionRate == null ? null : `${project.contributionRate}%`;
-    fields.push(
-      ['주요 기여', project.contribution, 'project-contribution'],
-      ['기여도', contributionRate, 'project-contribution-rate', '미정']
-    );
+    fields.push(['주요 기여', project.contribution, 'project-contribution']);
+    if (project.contributionRate != null) {
+      fields.push(['기여도', `${project.contributionRate}%`, 'project-contribution-rate']);
+    }
   }
-  for (const [label, value, className, fallback = '미확인'] of fields) {
+  for (const [label, value, className] of fields) {
     const row = element('div', className);
     const detail = element('dd', value ? '' : 'unconfirmed');
     if (Array.isArray(value)) {
@@ -246,7 +245,7 @@ function projectMetadata(project, includeContribution = true) {
         detail.append(line);
       }
     } else {
-      detail.textContent = value ?? fallback;
+      detail.textContent = value ?? '미확인';
     }
     row.append(element('dt', '', label), detail);
     metadata.append(row);
